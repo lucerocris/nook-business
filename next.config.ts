@@ -26,6 +26,10 @@ const originHost =
 
 const nextConfig: NextConfig = {
   images: {
+    // Vercel's image optimization quota on the free plan ran out, and every
+    // /_next/image request then returned 402, so the landing photos showed
+    // blank. The files are already small WebPs, so they are served as they are.
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: "https",
